@@ -24,7 +24,7 @@
 - 数式は `\( ... \)`（インライン）と `\[ ... \]`（ディスプレイ）で書く。KaTeX の auto-render が描画する。
 - HTML 内の `<` `>` は数式中でも `&lt;` `&gt;` と書く。
 - 演習問題を追加・修正したら、答えの数値は必ず Python で計算して検証する。検証スクリプトは `verify/`（分野ごと）にあり、assert を足して実行する。最後に `python verify/lint.py` で書式チェック。
-- 演習問題は `<div id="probs">` 内の `<article class="prob" data-id data-f data-lv data-min data-theme>`（107題）。中身は `.q`（問題）・`.ans[data-k=hint]`・`.ans[data-k=sol]`（答／方針／解答／解説／よくあるミス）。見出し「問N」・ボタンは JS が付ける。`data-f` は10分野のどれか（`|` で複数）、`data-lv` は 基本／標準／やや難。進捗は data-id をキーに localStorage に保存しているので、既存の data-id は変えない。
+- 演習問題は `<div id="probs">` 内の `<article class="prob" data-id data-f data-lv data-min data-theme>`（191題）。中身は `.q`（問題）・`.ans[data-k=hint]`・`.ans[data-k=sol]`（答／方針／解答／解説／よくあるミス）。見出し「問N」・ボタンは JS が付ける。`data-f` は10分野のどれか（`|` で複数）、`data-lv` は 基本／標準／やや難。進捗は data-id をキーに localStorage に保存しているので、既存の data-id は変えない。
 - 数式は表示された問題・開いた解答だけ KaTeX で描画している（107題を一度に描画すると重いため）。
 - 過去の入試問題の問題文はそのまま載せない（著作権）。神戸大学の傾向に合わせたオリジナル問題にする。
 - 出題傾向のデータは `<script>` 内の配列 `F`（分野×年度）と `T`（年度別テーマ）。新年度の追加はここに1行足す。

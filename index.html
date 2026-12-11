@@ -5506,7 +5506,7 @@ document.getElementById('years').innerHTML=T.slice().reverse().map(r=>`<tr><td c
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const st=store.get('kobeMathStatus')||{};
 const probs=[...document.querySelectorAll('.prob')];
-const KD={delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\ (',right:'\\)',display:false}],throwOnError:false};
+const KD={delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false};
 const tex=el=>{if(el.dataset.tex||!window.renderMathInElement)return;renderMathInElement(el,KD);el.dataset.tex=1};
 const fl=p=>p.dataset.f.split('|');
 probs.forEach((p,i)=>{

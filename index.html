@@ -4,218 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>神大文系数学 合格ノート</title>
-<meta name="claude:search" content="神戸大学（前期・文系）の二次試験数学の対策サイト。2019〜2026年度の出題分野マップ、分野別の解法ポイント、神大形式のオリジナル演習問題7題（ヒント・解答・解説つき）、80分タイマー、入試日までの学習計画をまとめた塾生向けの学習ページ。方眼の答案用紙のような見た目。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<meta name="description" content="神戸大学（前期・文系）二次試験数学の対策プリント。出題傾向、分野別の解法ポイント、オリジナル演習問題、本番までの学習計画。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-/* VOICE: 塾の先生が配る、きちんとした答案用紙。落ち着いていて頼れる。
-   IDEA: 神大の答案用紙（方眼）＋出題分野マップ。
-   PICTURE: 8年×分野のヒートマップが最初の画面の主役。
-   COLOUR and TYPE: 白い方眼、深い港の藍、赤ペンの朱を一点。Shippori Mincho見出し＋Zen Kaku Gothic本文。
-   LAYOUT: 上部ナビ→分野マップ→傾向→解法→演習→計画。スマホは1列。 */
-:root{color-scheme:light dark;--bg:light-dark(#fbfbf8,#10161b);--card:light-dark(#fff,#172028);--ink:light-dark(#16212b,#e6ebef);--mute:light-dark(#5b6873,#9aa7b2);--line:light-dark(#dfe4e7,#263340);--grid:light-dark(#eef2f3,#141d24);--sea:light-dark(#0f4c6e,#6db7dc);--sea2:light-dark(#d9eaf3,#183447);--red:light-dark(#d13a2a,#ff7a66)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--paper:#fdfcf7;--desk:#e9e7df;--ink:#1d1d1d;--mute:#5c5a55;--rule:#bdb9ad;--head:#ecebe4;--red:#c8321e;--mark:#fff27a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Shippori Mincho",serif;line-height:1.2;text-wrap:balance;margin:0 0 .5em}
-h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
-a{color:var(--sea)}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
-.lead{color:var(--mute);max-width:68ch}
-.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:64px;scroll-behavior:smooth}
-button{font:inherit;cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 16px}
-button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-padding-top:52px}
+body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New",sans-serif;overflow-x:clip}
+a{color:#1f4e8c}
+.sheet{max-width:860px;margin:0 auto;background:var(--paper);padding:28px clamp(16px,5vw,56px) 56px;border-inline:1px solid var(--rule)}
+@media(max-width:880px){.sheet{border:0}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink)}
+nav .in{max-width:860px;margin:0 auto;display:flex;gap:2px;align-items:center;padding:4px clamp(10px,5vw,56px);overflow-x:auto}
+nav b{margin-right:auto;font-size:14px;white-space:nowrap;padding-right:10px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 8px}
+nav a:hover{text-decoration:underline}
+@media(max-width:560px){nav b{display:none}nav .in{justify-content:space-between}}
+
+.kicker{margin:0;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:4px}
+h1{font:800 clamp(28px,6vw,40px)/1.25 "Shippori Mincho",serif;margin:18px 0 6px;letter-spacing:.02em}
+.sub{margin:0 0 14px;font-size:15px}
+.dbl{border:0;border-top:3px double var(--ink);margin:0 0 18px}
+
+h2{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.3;margin:56px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+h2 .no{flex:none;display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--ink);color:var(--paper);font-size:18px}
+h3{font-size:17px;line-height:1.4;margin:28px 0 8px;padding-left:9px;border-left:5px solid var(--ink)}
+p{margin:.5em 0}
+strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.note{font-size:13px;color:var(--mute)}
+.red{color:var(--red)}
+
+.box{position:relative;border:1.5px solid var(--ink);padding:16px 16px 10px;margin:24px 0 16px}
+.box>.lbl{position:absolute;top:-.85em;left:12px;background:var(--paper);padding:0 6px;font-weight:700;line-height:1.6}
+.box.red{border-color:var(--red)}.box.red>.lbl{color:var(--red)}
+.box ul{margin:.2em 0;padding-left:1.2em}.box li{margin:.25em 0}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #8d8a80;padding:6px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--head);font-weight:700;font-size:14px}
+.scroll{overflow-x:auto}
+#heat{font-size:13px;width:auto;min-width:100%}
+#heat th,#heat td{padding:3px 6px;text-align:center;white-space:nowrap}
+#heat tbody th{text-align:left;font-weight:400}
+#heat td.hot{color:var(--red)}
+#heat td.n{font-weight:700}
+#heat caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--mute);padding-top:6px;white-space:normal}
+td.y{white-space:nowrap;font-weight:700}
+@media(max-width:600px){table{font-size:14px}#heat{font-size:12px}#heat th,#heat td{padding:2px 4px}
+ .stack,.stack tbody,.stack tr{display:block}.stack thead{display:none}.stack tr{border:1px solid #8d8a80;border-top:0;padding:6px 8px}.stack tr:first-child{border-top:1px solid #8d8a80}
+ .stack td{display:flow-root;border:0;padding:2px 0 2px 4.6em}.stack td::before{content:attr(data-l);float:left;width:4.2em;margin-left:-4.6em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+
+.pt dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 8px;margin:0}
+.pt dt{font-weight:700;white-space:nowrap}.pt dd{margin:0}
+.pt h3 small{font-weight:400;font-size:13px;color:var(--mute);margin-left:8px}
+@media(max-width:560px){.pt dl{grid-template-columns:minmax(0,1fr)}.pt dd{margin-bottom:6px}}
+
+button,select{font:inherit;font-size:15px;min-height:40px;border:1px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);padding:0 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
+.timer{display:flex;gap:6px;align-items:center}
+.timer output{font:700 22px/1 "Zen Kaku Gothic New";font-variant-numeric:tabular-nums;min-width:3.4em}
+.timer.done output{color:var(--red)}
+
+.prob{border-top:2px solid var(--ink);padding-top:10px;margin-top:34px}
+.prob header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.prob header h3{border:0;padding:0;margin:0;font:800 20px/1.3 "Shippori Mincho",serif}
+.prob .meta{font-size:13px;color:var(--mute)}
+.prob .meta .hard{color:var(--red);font-weight:700}
+.q{font-family:"Shippori Mincho",serif;font-weight:500;font-size:17px;margin:6px 0 10px}
+.q ol{list-style:none;counter-reset:q;padding-left:2.2em;margin:.3em 0}
+.q li{counter-increment:q;position:relative;margin:.35em 0}
+.q li::before{content:"(" counter(q) ")";position:absolute;left:-2.2em}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts .ok[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.acts .re[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ans{display:none;margin:12px 0 0;padding:4px 0 4px 14px;border-left:3px solid var(--red)}
+.ans.open{display:block}
+.ans h4{margin:.6em 0 .1em;font-size:15px;color:var(--red)}
+.ans p{margin:.3em 0}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+
+.count{font-size:17px;margin:6px 0}
+.count b{color:var(--red);font-size:22px;font-variant-numeric:tabular-nums}
+#phases tr.now td{background:#fff8c9}
+#phases .here{display:none;color:var(--red);font-weight:700;font-size:13px}
+#phases tr.now .here{display:block}
+td.w{white-space:nowrap;font-weight:700;width:8.5em}
+
+footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-size:13px;color:var(--mute)}
+@media print{nav,.tools,.acts,.prog{display:none}body{background:#fff}.sheet{border:0;max-width:none}.ans{display:block}}
 </style>
 </head>
 <body>
 
-<style>
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .in{display:flex;gap:4px;align-items:center;padding:6px max(5vw,16px);max-width:1280px;margin:0 auto;overflow-x:auto}
-nav b{font-family:"Shippori Mincho",serif;margin-right:auto;white-space:nowrap;padding-right:12px}
-nav a{flex:none;text-decoration:none;color:var(--ink);padding:10px 12px;border-radius:8px;font-size:15px}
-nav a:hover{background:var(--sea2)}
-@media(max-width:600px){nav b{display:none}nav .in{justify-content:space-between}}
-</style>
 <nav><div class="in"><b>神大文系数学 合格ノート</b><a href="#trend">出題傾向</a><a href="#points">解法ポイント</a><a href="#practice">演習問題</a><a href="#plan">学習計画</a></div></nav>
 
-<style>
-.hero{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
-.hero h1{font-size:clamp(32px,5vw,50px);margin-bottom:.35em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 0}
-.facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.facts strong{display:block;font-family:"Shippori Mincho",serif;font-size:28px;color:var(--sea);line-height:1.1}
-.facts span{font-size:13px;color:var(--mute)}
-.map{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-.map table{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
-.map th{font-weight:500;color:var(--mute);white-space:nowrap;text-align:left;padding-right:6px}
-.map thead th{text-align:center;padding:0}
-.map td{height:28px;border-radius:5px;background:var(--grid);text-align:center}
-.map td.on{background:var(--sea)}.map td.hot{background:var(--red)}
-.map td.n{background:none;font-weight:700;color:var(--ink);white-space:nowrap}
-.map caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--mute);padding-top:8px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.map table{font-size:11px}.map td{height:22px}.facts strong{font-size:22px}}
-</style>
-<header class="hero band"><div class="wrap">
-  <div>
-    <h1>神戸大学・文系数学<br>80分3題を取り切る</h1>
-    <p class="lead">神大の文系数学は「難問を排した標準問題」で、計算力と<strong>正しい論証</strong>をみる試験です。出題分野の傾向、解法の型、神大形式のオリジナル問題、本番までの計画をここにまとめました。</p>
-    <div class="facts">
-      <div><strong>80分</strong><span>試験時間</span></div>
-      <div><strong>3題</strong><span>すべて記述式</span></div>
-      <div><strong>2〜3問</strong><span>大問内の小問（誘導つき）</span></div>
-    </div>
-  </div>
-  <div class="map">
-    <div class="scroll"><table id="heat"><caption>前期・文系 2019〜2026年度の出題分野（濃い色＝出題あり、朱色＝直近3年連続）。当塾の分類で、公表資料・予備校分析をもとに作成。</caption></table></div>
-  </div>
-</div></header>
+<div class="sheet">
+<header>
+  <p class="kicker"><span>塾生配布用プリント</span><span>2026年12月版</span></p>
+  <h1>神戸大学 文系数学 合格ノート</h1>
+  <p class="sub">試験時間80分・大問3題・すべて記述式（各大問は(1)(2)(3)の誘導つき）</p>
+  <hr class="dbl">
+  <p>神大の文系数学は、大学自身が「難問を排した標準的な問題」と言っている試験です。見られているのは計算力と<strong>正しい論証</strong>。このプリントには、出題傾向・解法の型・神大形式のオリジナル問題・本番までの計画をまとめています。</p>
+</header>
 
-<style>
-.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.rows{display:grid;gap:8px;margin-top:8px}
-.row{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:15px}
-.bar{height:14px;border-radius:7px;background:var(--grid);overflow:hidden}.bar i{display:block;height:100%;background:var(--sea);border-radius:7px}
-.row b{text-align:right;font-variant-numeric:tabular-nums}
-table.yr{width:100%;border-collapse:collapse;font-size:15px}
-.yr th,.yr td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.yr th{font-weight:500;color:var(--mute);font-size:13px}
-.yr td:first-child{white-space:nowrap;font-weight:700}
-ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
-.note{font-size:13px;color:var(--mute)}
-@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:4.5em;margin-inline-start:-5em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
-</style>
-<section id="trend" class="band"><div class="wrap">
-  <h2>出題傾向：整数と微分・方程式が二本柱</h2>
-  <p class="lead">8年間で最も多いのは<strong>整数</strong>（7年）と<strong>微分・方程式</strong>（6年）。確率・場合の数と数列が続きます。2024〜2026年度は積分からの出題がなく、代わりに確率・数え上げの比重が上がっています。ただし過去には面積も出ているので、積分を捨てるのは危険です。</p>
-  <div class="grid2">
-    <div class="card">
-      <h3>分野別の出題年数（8年中）</h3>
-      <div class="rows" id="bars"></div>
-      <p class="note">1つの大問に複数分野が融合している場合は、それぞれに数えています。</p>
-    </div>
-    <div class="card">
-      <h3>大学が公表している「出題の意図」</h3>
-      <ul class="chk">
-        <li>毎年共通：<strong>難問を排し標準的な問題</strong>で、基礎事項の理解・運用力・計算力・正しい論証力をみる。</li>
-        <li>2025年度：方程式と微分法／小数部分と不等式の<strong>証明</strong>／図形・三角関数・確率。</li>
-        <li>2026年度：文字の関係をつかみ<strong>方針を立てる力</strong>、整数・多項式・確率の論証力、有限集合を<strong>正確に数え上げる力</strong>と数学の文章を読む力。</li>
-      </ul>
-      <p>→ 奇抜な発想より、<strong>典型手法を正確に書き切れるか</strong>で差がつく試験です。部分点を取りにいく答案作りが合否を分けます。</p>
-    </div>
-  </div>
+<section id="trend">
+  <h2><span class="no">1</span>出題傾向 ― 整数と微分・方程式が二本柱</h2>
+  <p>2019〜2026年度の8年分を分野ごとに数えると、いちばん多いのは<strong>整数</strong>（7年）、次が<strong>微分・方程式</strong>（6年）。確率・場合の数と数列が続きます。2024〜2026年度は積分が出ていませんが、それ以前には面積も出ているので、積分を捨てるのは危険です。</p>
+  <div class="scroll"><table id="heat"><caption>●＝出題あり（赤は2024〜26年度の3年連続）。1つの大問に複数分野が入っているときは両方に数えています。当塾の分類で、大学の公表資料と予備校の分析をもとに作成。</caption></table></div>
 
-  <h3 style="margin-top:32px">年度別テーマ一覧</h3>
-  <div class="card"><table class="yr stack">
+  <div class="box"><span class="lbl">大学が公表している「出題の意図」</span>
+    <ul>
+      <li>毎年共通：<strong>難問を排し標準的な問題</strong>で、基礎事項の理解・運用力・計算力・正しい論証力をみる。</li>
+      <li>2025年度：方程式と微分法／小数部分と不等式の証明／図形・三角関数・確率。</li>
+      <li>2026年度：文字の関係をつかみ方針を立てる力、整数・多項式・確率の論証力、有限集合を正確に数え上げる力と数学の文章を読む力。</li>
+    </ul>
+  </div>
+  <p>つまり、ひらめきよりも<strong>典型手法を正確に書き切れるか</strong>で差がつきます。完答できなくても、部分点を取りにいく答案を書くこと。</p>
+
+  <h3>年度別テーマ一覧</h3>
+  <table class="stack">
     <thead><tr><th>年度</th><th>第1問</th><th>第2問</th><th>第3問</th></tr></thead>
     <tbody id="years"></tbody>
   </table>
-  <p class="note">問題文そのものは<a href="https://www.office.kobe-u.ac.jp/stdnt-examinavi/juken/past_exam/index.html">神戸大学受験生ナビ（過年度入試問題）</a>で公開されています（出題の意図・解答例も掲載）。</p></div>
+  <p class="note">問題文は<a href="https://www.office.kobe-u.ac.jp/stdnt-examinavi/juken/past_exam/index.html">神戸大学受験生ナビ（過年度入試問題）</a>で公開されています（出題の意図・解答例も掲載）。</p>
 
-  <div class="grid2" style="margin-top:20px">
-    <div class="card">
-      <h3>試験の形</h3>
-      <ul class="chk">
-        <li>試験時間80分・大問3題・すべて記述式。</li>
-        <li>範囲は数学Ⅰ・A・Ⅱ・B・C（数列・ベクトル中心）。最新の範囲は募集要項で確認。</li>
-        <li>各大問は(1)(2)(3)の誘導型。(1)の結果を(2)(3)で使う構成が多い。</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>学部ごとの重み</h3>
-      <p>数学の配点比率は学部・方式で大きく違います。特に<strong>経済学部</strong>は令和9年度入試まで前期に「数学選抜」「英数選抜」「総合選抜」の区分があり、数学の比重が高めです（令和10年度から区分変更予定）。</p>
-      <p class="note">必ず志望学部の最新の学生募集要項で配点を確認してください。</p>
-    </div>
+  <h3>試験の形と学部ごとの重み</h3>
+  <ul>
+    <li>範囲は数学Ⅰ・A・Ⅱ・B・C（数列・ベクトル中心）。最新の範囲は募集要項で確認。</li>
+    <li>(1)の結果を(2)(3)で使う構成が多い。(1)は確実に取る。</li>
+    <li>数学の配点比率は学部・方式で大きく違います。<strong>経済学部</strong>は令和9年度入試まで前期に「数学選抜」「英数選抜」「総合選抜」の区分があり、数学の比重が高め（令和10年度から区分変更予定）。</li>
+  </ul>
+  <p class="note">配点は必ず志望学部の最新の学生募集要項で確認してください。</p>
+</section>
+
+<section id="points">
+  <h2><span class="no">2</span>分野別の解法ポイント</h2>
+  <p>神大で繰り返し問われる「型」と、答案で減点されやすいところ。演習問題の解説もこの型に沿っています。</p>
+
+  <div class="pt"><h3>微分・方程式<small>8年中6年</small></h3><dl>
+    <dt>【よく出る形】</dt><dd>3次関数の極値、方程式の実数解の個数、接線、解と係数の関係。</dd>
+    <dt>【解法の型】</dt><dd>文字定数は<strong>定数分離</strong>して \(y=k\) と曲線の共有点で数える。3解の対称式は解と係数の関係へ。</dd>
+    <dt class="red">【減点注意】</dt><dd>増減表を必ず書く。「異なる」「正の」など解の条件の読み落とし。</dd></dl></div>
+  <div class="pt"><h3>整数・論証<small>8年中7年</small></h3><dl>
+    <dt>【よく出る形】</dt><dd>倍数の証明、約数、不定方程式、小数部分、背理法。</dd>
+    <dt>【解法の型】</dt><dd>連続整数の積に分解／余りで場合分け（mod）／「でないと仮定」して矛盾。</dd>
+    <dt class="red">【減点注意】</dt><dd>場合分けの漏れ。最後に「よって〜は…の倍数である」と結論を書く。</dd></dl></div>
+  <div class="pt"><h3>確率・場合の数<small>8年中5年</small></h3><dl>
+    <dt>【よく出る形】</dt><dd>さいころ・硬貨、最大値の確率、約数との融合、図形の数え上げ。</dd>
+    <dt>【解法の型】</dt><dd>「少なくとも」は余事象。最大値 \(=k\) は「\(\le k\)」から「\(\le k-1\)」を引く。数え上げは基準を固定して重複を防ぐ。</dd>
+    <dt class="red">【減点注意】</dt><dd>同様に確からしい根元事象を最初に宣言する。答えだけの記述は部分点が出にくい。</dd></dl></div>
+  <div class="pt"><h3>数列・漸化式<small>8年中5年</small></h3><dl>
+    <dt>【よく出る形】</dt><dd>漸化式、周期性、整数との融合、数学的帰納法。</dd>
+    <dt>【解法の型】</dt><dd>\(a_{n+1}=pa_n+q^n\) は両辺を \(q^{n+1}\) で割る。帰納法は「\(n=k\) で成立を仮定」を明記。</dd>
+    <dt class="red">【減点注意】</dt><dd>初項の確認、\(n\) の範囲（\(n\ge1\) か \(n\ge2\) か）。</dd></dl></div>
+  <div class="pt"><h3>図形と方程式<small>8年中4年</small></h3><dl>
+    <dt>【よく出る形】</dt><dd>軌跡、領域、円と直線、放物線の接線。</dd>
+    <dt>【解法の型】</dt><dd>軌跡は (x, y) をパラメータで表し、<strong>消去＋範囲の確認</strong>。直交は傾きの積 \(-1\)。</dd>
+    <dt class="red">【減点注意】</dt><dd>パラメータが実数として存在する条件（判別式）を確認しないと、軌跡の「除外点・範囲」を落とす。</dd></dl></div>
+  <div class="pt"><h3>三角比・ベクトル<small>8年中3年</small></h3><dl>
+    <dt>【よく出る形】</dt><dd>三角比の測量、内積、角の最大、垂心・外心。</dd>
+    <dt>【解法の型】</dt><dd>基準ベクトル2本で表し、垂直は内積 \(=0\)。面積は \(\frac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}\)。</dd>
+    <dt class="red">【減点注意】</dt><dd>\(\sin\theta>0\) の確認、ベクトルの矢印の書き忘れ。</dd></dl></div>
+
+  <div class="box red"><span class="lbl">答案の書き方（全分野共通）</span>
+    <ol style="margin:.2em 0;padding-left:1.4em">
+      <li>何を示すか・何を求めるかを最初に書く。</li>
+      <li>場合分けは条件を全部書き出して、漏れがないことを見せる。</li>
+      <li>途中式には「なぜそうなるか」を一言添える。</li>
+      <li>答えは枠で囲む。証明は「（証明終）」まで書く。</li>
+    </ol>
   </div>
-</div></section>
+</section>
 
-<style>
-#points{background:var(--sea2)}
-.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
-.pt h3{display:flex;gap:10px;align-items:baseline}
-.pt h3 small{font-family:"Zen Kaku Gothic New";font-size:13px;color:var(--mute);font-weight:400}
-.pt dl{margin:0}.pt dt{font-weight:700;font-size:14px;color:var(--sea);margin-top:10px}.pt dd{margin:2px 0 0}
-.pen{border-left:3px solid var(--red);padding:12px 16px;background:var(--card);border-radius:0 12px 12px 0;margin-top:24px}
-</style>
-<section id="points" class="band"><div class="wrap">
-  <h2>分野別の解法ポイント</h2>
-  <p class="lead">神大で繰り返し問われる「型」と、答案で減点されやすいところです。演習問題の解説もこの型に沿っています。</p>
-  <div class="pts">
-    <div class="card pt"><h3>微分・方程式<small>6/8年</small></h3><dl>
-      <dt>よく出る形</dt><dd>3次関数の極値、方程式の実数解の個数、接線、解と係数の関係。</dd>
-      <dt>解法の型</dt><dd>文字定数は<strong>定数分離</strong>して \(y=k\) と曲線の共有点で数える。3解の対称式は解と係数の関係へ。</dd>
-      <dt>減点注意</dt><dd>増減表を必ず書く。「異なる」「正の」など解の条件の読み落とし。</dd></dl></div>
-    <div class="card pt"><h3>整数・論証<small>7/8年</small></h3><dl>
-      <dt>よく出る形</dt><dd>倍数の証明、約数、不定方程式、小数部分、背理法。</dd>
-      <dt>解法の型</dt><dd>連続整数の積に分解／余りで場合分け（mod）／「でないと仮定」して矛盾。</dd>
-      <dt>減点注意</dt><dd>場合分けの漏れ。最後に「よって〜は…の倍数である」と結論を書く。</dd></dl></div>
-    <div class="card pt"><h3>確率・場合の数<small>5/8年</small></h3><dl>
-      <dt>よく出る形</dt><dd>さいころ・硬貨、最大値の確率、約数との融合、図形の数え上げ。</dd>
-      <dt>解法の型</dt><dd>「少なくとも」は余事象。最大値 \(=k\) は「\(\le k\)」から「\(\le k-1\)」を引く。数え上げは基準を固定して重複を防ぐ。</dd>
-      <dt>減点注意</dt><dd>同様に確からしい根元事象を最初に宣言する。答えだけの記述は部分点が出にくい。</dd></dl></div>
-    <div class="card pt"><h3>数列・漸化式<small>5/8年</small></h3><dl>
-      <dt>よく出る形</dt><dd>漸化式、周期性、整数との融合、数学的帰納法。</dd>
-      <dt>解法の型</dt><dd>\(a_{n+1}=pa_n+q^n\) は両辺を \(q^{n+1}\) で割る。帰納法は「\(n=k\) で成立を仮定」を明記。</dd>
-      <dt>減点注意</dt><dd>初項の確認、\(n\) の範囲（\(n\ge1\) か \(n\ge2\) か）。</dd></dl></div>
-    <div class="card pt"><h3>図形と方程式<small>4/8年</small></h3><dl>
-      <dt>よく出る形</dt><dd>軌跡、領域、円と直線、放物線の接線。</dd>
-      <dt>解法の型</dt><dd>軌跡は (x, y) をパラメータで表し、<strong>消去＋範囲の確認</strong>。直交は傾きの積 \(-1\)。</dd>
-      <dt>減点注意</dt><dd>パラメータが実数として存在する条件（判別式）を確認しないと、軌跡の「除外点・範囲」を落とす。</dd></dl></div>
-    <div class="card pt"><h3>三角比・ベクトル<small>3/8年</small></h3><dl>
-      <dt>よく出る形</dt><dd>三角比の測量、内積、角の最大、垂心・外心。</dd>
-      <dt>解法の型</dt><dd>基準ベクトル2本で表し、垂直は内積 \(=0\)。面積は \(\frac12\sqrt{|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2}\)。</dd>
-      <dt>減点注意</dt><dd>\(\sin\theta>0\) の確認、ベクトルの矢印の書き忘れ。</dd></dl></div>
-  </div>
-  <div class="pen"><strong>答案の書き方（全分野共通）</strong> ① 何を示すか・何を求めるかを最初に書く　② 場合分けは条件を列挙して網羅を見せる　③ 途中式は「なぜそうなるか」を一言添える　④ 最後に答えを枠で囲む・証明は「（証明終）」まで。</div>
-</div></section>
-
-<style>
-.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:12px 0 20px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{min-height:40px;border-radius:999px;font-size:14px;padding:0 14px}
-.chips button[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
-.timer{display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 8px 6px 14px}
-.timer output{font:700 26px/1 "Zen Kaku Gothic New";font-variant-numeric:tabular-nums;min-width:4.2em;white-space:nowrap}
-.timer.done output{color:var(--red)}
-.prog{font-size:14px;color:var(--mute)}
-.prob{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:18px;overflow:hidden}
-.prob header{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px}
-.prob header h3{margin:0;font-size:20px}
-.tag{font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 10px;white-space:nowrap}
-.tag.lv{border-color:var(--red);color:var(--red)}
-.prob .q{padding:16px 18px}
-.prob ol{padding-left:1.6em;margin:.4em 0}.prob ol li{margin:.4em 0}
-.acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 16px}
-.acts .ok[aria-pressed=true]{background:var(--sea);color:var(--bg);border-color:var(--sea)}
-.acts .re[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
-.ans{display:none;border-top:1px dashed var(--line);padding:14px 18px;background:color-mix(in srgb,var(--sea2) 45%,var(--card))}
-.ans.open{display:block}
-.ans h4{margin:.6em 0 .2em;font-size:15px;color:var(--sea)}
-.ans p{margin:.3em 0}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-</style>
-<section id="practice" class="band"><div class="wrap">
-  <h2>オリジナル演習問題（神大形式）</h2>
-  <p class="lead">過去の出題傾向をもとに作った当塾オリジナル問題です。目安時間を測って解き、答案を書いてからヒント→解答→解説の順に開いてください。第1〜3問を続けて解くと80分の本番セットになります。</p>
+<section id="practice">
+  <h2><span class="no">3</span>オリジナル演習問題（神大形式）</h2>
+  <p>出題傾向をもとに作った当塾オリジナル問題です（神戸大学の入試問題ではありません）。時間を測って解き、答案を書いてから ヒント → 解答 の順に開いてください。第1〜3問を続けて解くと80分の本番セットになります。</p>
   <div class="tools">
-    <div class="chips" id="chips"></div>
-    <div class="timer" id="timer"><output id="tm">80:00</output><button id="tStart">開始</button><button id="tReset">リセット</button></div>
+    <label>分野　<select id="flt"></select></label>
+    <div class="timer" id="timer">タイマー <output id="tm">80:00</output><button id="tStart">開始</button><button id="tReset">リセット</button></div>
   </div>
-  <p class="prog" id="prog"></p>
+  <p class="note prog" id="prog"></p>
   <div id="probs">
 
-  <article class="prob" data-f="微分・方程式"><header><h3>第1問</h3><span class="tag">微分・方程式</span><span class="tag">目安25分</span><span class="tag lv">標準</span></header>
+  <article class="prob" data-f="微分・方程式"><header><h3>第1問</h3><span class="meta">微分・方程式　目安25分　難易度：標準</span></header>
   <div class="q"><p>\(k\) を実数の定数とし、\(f(x)=x^3-3x^2-9x+k\) とする。</p><ol>
     <li>\(f(x)\) の極大値と極小値を \(k\) を用いて表せ。</li>
     <li>方程式 \(f(x)=0\) が異なる3つの実数解をもつような \(k\) の値の範囲を求めよ。</li>
     <li>(2)のとき、3つの解を \(\alpha,\beta,\gamma\) とする。\(\alpha^2+\beta^2+\gamma^2\) の値を求めよ。また、3つの解のうちちょうど2つが正となる \(k\) の値の範囲を求めよ。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>(2)は「極大値 &gt; 0 かつ 極小値 &lt; 0」。(3)後半は \(k=-x^3+3x^2+9x\) と定数分離し、\(y=k\) との交点の位置を見る。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>(2)は「極大値 &gt; 0 かつ 極小値 &lt; 0」。(3)後半は \(k=-x^3+3x^2+9x\) と定数分離し、\(y=k\) との交点の位置を見る。</p></div>
   <div class="ans" data-k="sol">
     <h4>答</h4><p>(1) 極大値 \(k+5\)（\(x=-1\)）、極小値 \(k-27\)（\(x=3\)）　(2) \(-5&lt;k&lt;27\)　(3) \(\alpha^2+\beta^2+\gamma^2=27\)、\(0&lt;k&lt;27\)</p>
     <h4>解説</h4>
@@ -227,13 +207,13 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">ポイント：解の「符号」を問われたら定数分離。\(x=0\) での値 \(g(0)\) が境目になる。</p></div>
   </article>
 
-  <article class="prob" data-f="整数・論証"><header><h3>第2問</h3><span class="tag">整数・論証</span><span class="tag">目安25分</span><span class="tag lv">標準</span></header>
+  <article class="prob" data-f="整数・論証"><header><h3>第2問</h3><span class="meta">整数・論証　目安25分　難易度：標準</span></header>
   <div class="q"><p>\(n\) を整数とする。</p><ol>
     <li>\(n^3-n\) は6の倍数であることを示せ。</li>
     <li>\(n^5-n\) は30の倍数であることを示せ。</li>
     <li>\(n\) が奇数のとき、\(n^5-n\) は240の倍数であることを示せ。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>\(n^5-n=(n-1)n(n+1)(n^2+1)\)。5の倍数は \(n\) を5で割った余りで分類。(3)は \((n-1)(n+1)\) が「連続する2つの偶数の積」であることに注目。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>\(n^5-n=(n-1)n(n+1)(n^2+1)\)。5の倍数は \(n\) を5で割った余りで分類。(3)は \((n-1)(n+1)\) が「連続する2つの偶数の積」であることに注目。</p></div>
   <div class="ans" data-k="sol">
     <h4>方針</h4><p>(1) 連続3整数の積　(2) 6の倍数×5の倍数（mod 5）　(3) \(240=16\cdot3\cdot5\)</p>
     <h4>解説</h4>
@@ -243,13 +223,13 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">ポイント：「互いに素だから積の倍数」の一言を書かないと減点されやすい。</p></div>
   </article>
 
-  <article class="prob" data-f="確率・場合の数"><header><h3>第3問</h3><span class="tag">確率・場合の数</span><span class="tag">目安20分</span><span class="tag lv">標準</span></header>
+  <article class="prob" data-f="確率・場合の数"><header><h3>第3問</h3><span class="meta">確率・場合の数　目安20分　難易度：標準</span></header>
   <div class="q"><p>1個のさいころを3回投げ、出た目を順に \(a,b,c\) とする。</p><ol>
     <li>\(a&lt;b&lt;c\) となる確率を求めよ。</li>
     <li>\(a,b,c\) の最大値が4となる確率を求めよ。</li>
     <li>積 \(abc\) が4の倍数となる確率を求めよ。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>(2)「最大値が4以下」−「最大値が3以下」。(3)余事象：4の倍数に<strong>ならない</strong>のは「3つとも奇数」か「2か6がちょうど1つで残りが奇数」。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>(2)「最大値が4以下」−「最大値が3以下」。(3)余事象：4の倍数に<strong>ならない</strong>のは「3つとも奇数」か「2か6がちょうど1つで残りが奇数」。</p></div>
   <div class="ans" data-k="sol">
     <h4>答</h4><p>(1) \(\dfrac{5}{54}\)　(2) \(\dfrac{37}{216}\)　(3) \(\dfrac58\)</p>
     <h4>解説</h4>
@@ -260,13 +240,13 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">ポイント：偶数を「4で割り切れる（4）」「割り切れない（2, 6）」に分けて考える。</p></div>
   </article>
 
-  <article class="prob" data-f="図形と方程式"><header><h3>第4問</h3><span class="tag">図形と方程式</span><span class="tag">目安25分</span><span class="tag lv">やや難</span></header>
+  <article class="prob" data-f="図形と方程式"><header><h3>第4問</h3><span class="meta">図形と方程式　目安25分　難易度：<span class="hard">やや難</span></span></header>
   <div class="q"><p>放物線 \(C:y=x^2\) 上の2点 \(\mathrm P(p,p^2),\ \mathrm Q(q,q^2)\)（\(p\ne q\)）における接線が直交している。</p><ol>
     <li>2本の接線の交点は、ある定直線上にあることを示せ。</li>
     <li>線分PQの中点Mの軌跡を求めよ。</li>
     <li>直線PQは、\(p,q\) によらない定点を通ることを示せ。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>接線 \(y=2px-p^2\)。直交条件 \(2p\cdot2q=-1\) から \(pq=-\frac14\)。中点は \(p+q\) と \(pq\) で表して消去。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>接線 \(y=2px-p^2\)。直交条件 \(2p\cdot2q=-1\) から \(pq=-\frac14\)。中点は \(p+q\) と \(pq\) で表して消去。</p></div>
   <div class="ans" data-k="sol">
     <h4>答</h4><p>(1) 直線 \(y=-\frac14\) 上　(2) 放物線 \(y=2x^2+\frac14\)（全体）　(3) 定点 \(\left(0,\frac14\right)\)</p>
     <h4>解説</h4>
@@ -276,13 +256,13 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">ポイント：(2)の「逆に存在する」確認が軌跡問題の部分点の分かれ目。</p></div>
   </article>
 
-  <article class="prob" data-f="数列"><header><h3>第5問</h3><span class="tag">数列</span><span class="tag">整数・論証</span><span class="tag">目安25分</span><span class="tag lv">標準</span></header>
+  <article class="prob" data-f="数列|整数・論証"><header><h3>第5問</h3><span class="meta">数列・整数　目安25分　難易度：標準</span></header>
   <div class="q"><p>数列 \(\{a_n\}\) を \(a_1=1,\ a_{n+1}=3a_n+2^n\ (n=1,2,3,\dots)\) で定める。</p><ol>
     <li>\(b_n=\dfrac{a_n}{2^n}\) とおくとき、\(b_{n+1}\) を \(b_n\) で表せ。</li>
     <li>\(a_n\) を \(n\) の式で表せ。</li>
     <li>\(a_n\) が5の倍数となるための \(n\) の条件を求めよ。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>漸化式の両辺を \(2^{n+1}\) で割る。(3)は \(9\equiv4\equiv-1\pmod 5\) を使って \(n\) の偶奇で分ける。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>漸化式の両辺を \(2^{n+1}\) で割る。(3)は \(9\equiv4\equiv-1\pmod 5\) を使って \(n\) の偶奇で分ける。</p></div>
   <div class="ans" data-k="sol">
     <h4>答</h4><p>(1) \(b_{n+1}=\frac32b_n+\frac12\)　(2) \(a_n=3^n-2^n\)　(3) \(n\) が偶数</p>
     <h4>解説</h4>
@@ -292,13 +272,13 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">ポイント：「〜のときに限る」は必要十分の両方向（偶数なら成り立つ／奇数なら成り立たない）を書く。</p></div>
   </article>
 
-  <article class="prob" data-f="三角比・ベクトル"><header><h3>第6問</h3><span class="tag">三角比・ベクトル</span><span class="tag">目安25分</span><span class="tag lv">標準</span></header>
+  <article class="prob" data-f="三角比・ベクトル"><header><h3>第6問</h3><span class="meta">三角比・ベクトル　目安25分　難易度：標準</span></header>
   <div class="q"><p>三角形OABにおいて \(|\overrightarrow{\mathrm{OA}}|=2,\ |\overrightarrow{\mathrm{OB}}|=3,\ \overrightarrow{\mathrm{OA}}\cdot\overrightarrow{\mathrm{OB}}=2\) とする。\(\vec a=\overrightarrow{\mathrm{OA}},\ \vec b=\overrightarrow{\mathrm{OB}}\) とおく。</p><ol>
     <li>\(\cos\angle\mathrm{AOB}\) と三角形OABの面積を求めよ。</li>
     <li>三角形OABの垂心をHとする。\(\overrightarrow{\mathrm{OH}}\) を \(\vec a,\vec b\) で表せ。</li>
     <li>線分OHの長さを求めよ。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>\(\overrightarrow{\mathrm{OH}}=s\vec a+t\vec b\) とおき、\(\overrightarrow{\mathrm{AH}}\cdot\vec b=0,\ \overrightarrow{\mathrm{BH}}\cdot\vec a=0\) の連立方程式を解く。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>\(\overrightarrow{\mathrm{OH}}=s\vec a+t\vec b\) とおき、\(\overrightarrow{\mathrm{AH}}\cdot\vec b=0,\ \overrightarrow{\mathrm{BH}}\cdot\vec a=0\) の連立方程式を解く。</p></div>
   <div class="ans" data-k="sol">
     <h4>答</h4><p>(1) \(\cos\angle\mathrm{AOB}=\frac13\)、面積 \(2\sqrt2\)　(2) \(\overrightarrow{\mathrm{OH}}=\frac7{16}\vec a+\frac18\vec b\)　(3) \(\frac{3\sqrt2}{4}\)</p>
     <h4>解説</h4>
@@ -308,13 +288,13 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">検算：\(\mathrm{AB}=3\)、外接円の半径 \(R=\frac{9}{4\sqrt2}\)。垂心の性質 \(\mathrm{OH}=2R\cos O\) からも同じ値になる。</p></div>
   </article>
 
-  <article class="prob" data-f="確率・場合の数"><header><h3>第7問</h3><span class="tag">確率・場合の数</span><span class="tag">目安20分</span><span class="tag lv">標準</span></header>
+  <article class="prob" data-f="確率・場合の数"><header><h3>第7問</h3><span class="meta">確率・場合の数　目安20分　難易度：標準</span></header>
   <div class="q"><p>正八角形の8個の頂点から3個を選んで三角形をつくる。</p><ol>
     <li>三角形は全部で何個できるか。</li>
     <li>直角三角形は何個できるか。</li>
     <li>正八角形と辺を共有しない三角形は何個できるか。</li></ol></div>
   <div class="acts"></div>
-  <div class="ans" data-k="hint"><p>(2) 円に内接する三角形が直角三角形 ⇔ 1辺が直径。(3) 余事象：辺を2本共有（連続3頂点）と1本だけ共有に分けて数える。</p></div>
+  <div class="ans" data-k="hint"><h4>ヒント</h4><p>(2) 円に内接する三角形が直角三角形 ⇔ 1辺が直径。(3) 余事象：辺を2本共有（連続3頂点）と1本だけ共有に分けて数える。</p></div>
   <div class="ans" data-k="sol">
     <h4>答</h4><p>(1) 56個　(2) 24個　(3) 16個</p>
     <h4>解説</h4>
@@ -324,61 +304,50 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
     <p class="note">ポイント：2026年度のような「有限集合の数え上げ」は、分類の基準を先に宣言して重複・漏れを防ぐ。</p></div>
   </article>
   </div>
-</div></section>
+</section>
 
-<style>
-.phases{display:grid;gap:12px}
-.ph{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
-.ph.now{border:2px solid var(--red)}
-.ph .when{font-family:"Shippori Mincho",serif;font-size:19px;font-weight:800;color:var(--sea);white-space:nowrap}
-.ph .when small{display:block;font-family:"Zen Kaku Gothic New";font-size:13px;font-weight:500;color:var(--red)}
-.ph h3{font-size:18px;margin-bottom:.2em}
-.ph p{margin:.2em 0}
-.count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 24px}
-.count div{background:var(--sea);color:var(--bg);border-radius:14px;padding:14px 18px}
-.count strong{font-family:"Shippori Mincho",serif;font-size:clamp(32px,6vw,46px);line-height:1;white-space:nowrap}
-.count span{display:block;font-size:14px;opacity:.9}
-.week{width:100%;border-collapse:collapse}
-.week th,.week td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-.week th{font-size:13px;color:var(--mute);font-weight:500}
-.week td:first-child{white-space:nowrap;font-weight:700}
-@media(max-width:600px){.ph{grid-template-columns:minmax(0,1fr);gap:4px}}
-</style>
-<section id="plan" class="band" style="border-top:1px solid var(--line)"><div class="wrap">
-  <h2>本番までの学習計画</h2>
-  <div class="count" id="count">
-    <div><span>共通テスト（2027年1月16日）まで</span><strong id="c1">—</strong></div>
-    <div><span>国公立前期（2027年2月25日〜）まで</span><strong id="c2">—</strong></div>
-  </div>
-  <p class="note" style="margin-top:-12px">前期日程の試験日は国公立大学の例年の日程です。受験票・募集要項で必ず確認してください。</p>
-  <div class="phases" id="phases">
-    <div class="ph" data-s="04-01" data-e="08-31"><div class="when">〜高3夏<small></small></div><div><h3>基礎固め：典型問題を「型」で覚える</h3><p>教科書・網羅系問題集の例題を分野別に一周。上の6分野のうち、整数・微分・確率を優先。毎週1題は答案を最後まで書いて提出。</p></div></div>
-    <div class="ph" data-s="09-01" data-e="11-30"><div class="when">9〜11月<small></small></div><div><h3>標準問題演習：大問1題25分で書き切る</h3><p>このページの演習問題と標準レベルの入試問題集。時間を測り、答案は添削で「論証の穴」を指摘してもらう。過去問を1〜2年分解いて形式に慣れる。</p></div></div>
-    <div class="ph" data-s="12-01" data-e="01-17"><div class="when">12月〜共通テスト<small></small></div><div><h3>共テ対策7：記述3を維持</h3><p>共通テスト対策が中心でも、週2題は神大形式の記述問題を解いて記述の感覚を切らさない。整数・確率の答案を中心に。</p></div></div>
-    <div class="ph" data-s="01-18" data-e="02-24"><div class="when">共テ後〜前期<small></small></div><div><h3>過去問8年分＋80分通し演習</h3><p>2019〜2026年度の過去問を1日1年分。80分タイマーで通し演習し、解き直しは翌日に。第1問から解く必要はなく、見通しの立つ大問から着手する練習も。</p></div></div>
-  </div>
+<section id="plan">
+  <h2><span class="no">4</span>本番までの学習計画</h2>
+  <p class="count">共通テスト（2027年1月16日）まで <b id="c1">—</b></p>
+  <p class="count">国公立前期（2027年2月25日〜）まで <b id="c2">—</b></p>
+  <p class="note">前期日程の試験日は国公立大学の例年の日程です。受験票・募集要項で必ず確認してください。</p>
 
-  <h3 style="margin-top:28px">直前期（共テ後）の1週間モデル</h3>
-  <div class="card"><table class="week stack">
+  <table id="phases" class="stack" style="margin-top:14px">
+    <thead><tr><th>時期</th><th>やること</th></tr></thead>
+    <tbody>
+      <tr data-s="04-01" data-e="08-31"><td class="w" data-l="時期">〜高3夏<span class="here">← いまここ</span></td><td data-l="内容"><b>基礎固め：典型問題を「型」で覚える。</b>教科書・網羅系問題集の例題を分野別に一周。整数・微分・確率を優先。毎週1題は答案を最後まで書いて提出。</td></tr>
+      <tr data-s="09-01" data-e="11-30"><td class="w" data-l="時期">9〜11月<span class="here">← いまここ</span></td><td data-l="内容"><b>標準問題演習：大問1題25分で書き切る。</b>このプリントの演習問題と標準レベルの入試問題集。時間を測り、答案は添削で「論証の穴」を指摘してもらう。過去問を1〜2年分解いて形式に慣れる。</td></tr>
+      <tr data-s="12-01" data-e="01-17"><td class="w" data-l="時期">12月〜共テ<span class="here">← いまここ</span></td><td data-l="内容"><b>共テ対策7：記述3。</b>共通テスト対策が中心でも、週2題は神大形式の記述問題を解いて記述の感覚を切らさない。整数・確率の答案を中心に。</td></tr>
+      <tr data-s="01-18" data-e="02-24"><td class="w" data-l="時期">共テ後〜前期<span class="here">← いまここ</span></td><td data-l="内容"><b>過去問8年分＋80分通し演習。</b>2019〜2026年度の過去問を1日1年分。80分で通して解き、解き直しは翌日に。第1問から解く必要はなく、見通しの立つ大問から手をつける練習も。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>直前期（共テ後）の1週間の例</h3>
+  <table>
     <thead><tr><th>曜日</th><th>やること</th><th>時間</th></tr></thead>
     <tbody>
-      <tr><td>月</td><td>過去問1年分（80分通し）＋採点</td><td>2時間</td></tr>
-      <tr><td>火</td><td>前日の解き直し・答案を清書</td><td>1時間</td></tr>
-      <tr><td>水</td><td>過去問1年分（80分通し）＋採点</td><td>2時間</td></tr>
-      <tr><td>木</td><td>弱点分野の演習（このページの問題を再演習）</td><td>1.5時間</td></tr>
-      <tr><td>金</td><td>過去問1年分（80分通し）＋採点</td><td>2時間</td></tr>
-      <tr><td>土</td><td>塾で答案添削・質問</td><td>2時間</td></tr>
-      <tr><td>日</td><td>1週間のミスをノートにまとめる</td><td>1時間</td></tr>
-    </tbody></table></div>
+      <tr><td class="y">月</td><td>過去問1年分（80分通し）＋採点</td><td>2時間</td></tr>
+      <tr><td class="y">火</td><td>前日の解き直し・答案を清書</td><td>1時間</td></tr>
+      <tr><td class="y">水</td><td>過去問1年分（80分通し）＋採点</td><td>2時間</td></tr>
+      <tr><td class="y">木</td><td>弱点分野の演習（このプリントの問題を解き直す）</td><td>1.5時間</td></tr>
+      <tr><td class="y">金</td><td>過去問1年分（80分通し）＋採点</td><td>2時間</td></tr>
+      <tr><td class="y">土</td><td>塾で答案添削・質問</td><td>2時間</td></tr>
+      <tr><td class="y">日</td><td>1週間のミスをノートにまとめる</td><td>1時間</td></tr>
+    </tbody></table>
 
-  <h3 style="margin-top:28px">参考資料</h3>
-  <ul class="chk note">
+  <h3>参考資料</h3>
+  <ul class="note">
     <li><a href="https://www.office.kobe-u.ac.jp/stdnt-examinavi/juken/past_exam/index.html">神戸大学受験生ナビ：過年度入試問題・出題の意図・解答例</a></li>
     <li><a href="https://kaisoku.kawai-juku.ac.jp/nyushi/honshi/26/kb1-22c.pdf">河合塾 解答速報 2026年 神戸大学［文系］数学（全体分析）</a></li>
     <li><a href="https://www.office.kobe-u.ac.jp/stdnt-examinavi/wp-content/uploads/2026/06/r10change_20260625.pdf">神戸大学：令和10年度入学者選抜における入試方法等の変更について</a></li>
   </ul>
-  <p class="note">演習問題は当塾のオリジナル問題です（神戸大学の入試問題ではありません）。2026年12月時点の情報で作成。</p>
-</div></section>
+</section>
+
+<footer>
+  演習問題は当塾のオリジナル問題です（神戸大学の入試問題ではありません）。2026年12月時点の情報で作成。<br>
+  まちがいに気づいたら、授業のときに教えてください。
+</footer>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
@@ -387,10 +356,9 @@ ul.chk{padding-left:1.2em;margin:.4em 0}ul.chk li{margin:.3em 0}
 const Y=[2019,2020,2021,2022,2023,2024,2025,2026];
 const F=[["整数",[1,0,1,1,1,1,1,1]],["微分・方程式",[1,1,0,1,0,1,1,1]],["確率・場合の数",[0,1,0,0,1,1,1,1]],["数列",[1,1,1,0,0,1,1,0]],["図形と方程式",[0,0,0,1,1,1,0,1]],["三角比・ベクトル",[1,0,1,0,0,0,1,0]],["2次関数",[1,0,0,1,1,0,0,0]],["式と証明・複素数",[0,0,1,0,0,0,0,1]],["指数・対数",[0,0,0,1,0,1,0,0]]];
 const T=[[2019,"2次関数・面積の最大","周期的な数列と整数","平面ベクトル・角の最大"],[2020,"3次関数・導関数・面積","最小値で定まる数列","和が一定の順列・組合せ"],[2021,"複素数の累乗（帰納法）","3変数の不等式の証明","三角比・測量"],[2022,"2次方程式と面積","円と直線・中点の軌跡","指数・対数と整数"],[2023,"2次方程式の解と領域","硬貨の移動と確率","2円の共通弦と整数"],[2024,"微分・対数・漸化式","約数と確率","放物線の接線・軌跡"],[2025,"3次方程式と極値","小数部分と不等式の証明","図形・三角関数と確率"],[2026,"3次関数・接線・軌跡","多項式の余り・整数と確率","正六角形の数え上げ（集合）"]];
-const h=document.getElementById('heat');
-h.insertAdjacentHTML('beforeend','<thead><tr><th></th>'+Y.map(y=>`<th>${String(y).slice(2)}</th>`).join('')+'<th></th></tr></thead><tbody>'+F.map(([n,a])=>{const hot=a[5]&&a[6]&&a[7];return `<tr><th>${n}</th>`+a.map((v,j)=>`<td class="${v?(hot&&j>=5?'hot':'on'):''}" title="${v?'出題あり':''}"></td>`).join('')+`<td class="n">${a.reduce((s,v)=>s+v,0)}</td></tr>`}).join('')+'</tbody>');
-document.getElementById('bars').innerHTML=F.map(([n,a])=>{const c=a.reduce((s,v)=>s+v,0);return `<div class="row"><span>${n}</span><div class="bar"><i style="width:${c/8*100}%"></i></div><b>${c}年</b></div>`}).join('');
-document.getElementById('years').innerHTML=T.slice().reverse().map(r=>`<tr><td data-l="年度">${r[0]}</td><td data-l="第1問">${r[1]}</td><td data-l="第2問">${r[2]}</td><td data-l="第3問">${r[3]}</td></tr>`).join('');
+const n=Y.length,h=document.getElementById('heat');
+h.insertAdjacentHTML('beforeend','<thead><tr><th>分野＼年度</th>'+Y.map(y=>`<th>${String(y).slice(2)}</th>`).join('')+'<th>計</th></tr></thead><tbody>'+F.map(([f,a])=>{const hot=a[n-3]&&a[n-2]&&a[n-1];return `<tr><th>${f}</th>`+a.map((v,j)=>`<td${v&&hot&&j>=n-3?' class="hot"':''}>${v?'●':''}</td>`).join('')+`<td class="n">${a.reduce((s,v)=>s+v,0)}</td></tr>`}).join('')+'</tbody>');
+document.getElementById('years').innerHTML=T.slice().reverse().map(r=>`<tr><td class="y" data-l="年度">${r[0]}</td><td data-l="第1問">${r[1]}</td><td data-l="第2問">${r[2]}</td><td data-l="第3問">${r[3]}</td></tr>`).join('');
 
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const st=store.get('kobeMathStatus')||{};
@@ -403,12 +371,12 @@ probs.forEach((p,i)=>{
     const v=b.classList.contains('ok')?'ok':'re';st[id]=st[id]===v?null:v;store.set('kobeMathStatus',st);
     acts.querySelector('.ok').setAttribute('aria-pressed',st[id]==='ok');acts.querySelector('.re').setAttribute('aria-pressed',st[id]==='re');prog()});
 });
-function prog(){const ok=probs.filter((p,i)=>st['p'+(i+1)]==='ok').length,re=probs.filter((p,i)=>st['p'+(i+1)]==='re').length;document.getElementById('prog').textContent=`進み具合：解けた ${ok}／${probs.length}題・要復習 ${re}題（この端末に保存）`}
+function prog(){const ok=probs.filter((p,i)=>st['p'+(i+1)]==='ok').length,re=probs.filter((p,i)=>st['p'+(i+1)]==='re').length;document.getElementById('prog').textContent=`記録：解けた ${ok}／${probs.length}題、要復習 ${re}題（この端末に保存されます）`}
 prog();
-const fs=['すべて',...new Set(probs.flatMap(p=>[...p.querySelectorAll('header .tag:not(.lv)')].map(t=>t.textContent).filter(t=>!t.startsWith('目安'))))];
-const chips=document.getElementById('chips');
-chips.innerHTML=fs.map((f,i)=>`<button aria-pressed="${i===0}">${f}</button>`).join('');
-chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.textContent;probs.forEach(p=>{const tags=[...p.querySelectorAll('.tag')].map(t=>t.textContent);p.hidden=!(f==='すべて'||tags.includes(f))})});
+const fl=p=>p.dataset.f.split('|');
+const flt=document.getElementById('flt');
+flt.innerHTML='<option value="">すべて</option>'+[...new Set(probs.flatMap(fl))].map(f=>`<option>${f}</option>`).join('');
+flt.addEventListener('change',()=>{const f=flt.value;probs.forEach(p=>{p.hidden=!!f&&!fl(p).includes(f)})});
 
 let left=80*60,tick=null;const tm=document.getElementById('tm'),tb=document.getElementById('tStart'),tw=document.getElementById('timer');
 const show=()=>{tm.textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`};
@@ -422,7 +390,7 @@ const d1=days(new Date(2027,0,16)),d2=days(new Date(2027,1,25));
 document.getElementById('c1').textContent=d1>0?`あと${d1}日`:'実施済み';
 document.getElementById('c2').textContent=d2>0?`あと${d2}日`:'実施済み';
 const md=(today.getMonth()+1)*100+today.getDate();
-document.querySelectorAll('.ph').forEach(p=>{const s=+p.dataset.s.replace('-',''),e=+p.dataset.e.replace('-','');const inR=s<=e?(md>=s&&md<=e):(md>=s||md<=e);if(inR){p.classList.add('now');p.querySelector('small').textContent='いまここ'}});
+document.querySelectorAll('#phases tr[data-s]').forEach(r=>{const s=+r.dataset.s.replace('-',''),e=+r.dataset.e.replace('-','');if(s<=e?(md>=s&&md<=e):(md>=s||md<=e))r.classList.add('now')});
 
 if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
 }

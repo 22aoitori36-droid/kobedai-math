@@ -2,16 +2,20 @@
 
 神戸大学・文系数学の対策サイト。塾の生徒向けの静的サイトで、`index.html` 1ファイルで完結している。
 
-## 最初にやってほしいこと：GitHub Pages で公開
+## 公開状況
+
+公開済み（2026-12-11）：https://22aoitori36-droid.github.io/kobedai-math/ （リポジトリ 22aoitori36-droid/kobedai-math、main ブランチのルート）。main に push すれば数分で反映される。
+
+## （参考）最初の公開手順
 
 1. `gh auth status` で GitHub にログインしているか確認する（未ログインならユーザーに `gh auth login` を案内）。
 2. このフォルダで git を初期化し、最初のコミットを作る（ブランチ名は main）。
-3. `gh repo create kobe-bunkei-math --public --source=. --push` でリポジトリを作って push する。
+3. `gh repo create kobedai-math --public --source=. --push` でリポジトリを作って push する。
    - リポジトリ名や公開範囲（public / private）はユーザーに確認してから決める。
    - 無料プランで Pages を使うには public が必要。
 4. GitHub Pages を有効にする（main ブランチのルート）:
-   `gh api -X POST repos/{owner}/kobe-bunkei-math/pages -f "source[branch]=main" -f "source[path]=/"`
-5. 数分後に `https://{owner}.github.io/kobe-bunkei-math/` で表示されるか確認し、URL をユーザーに伝える。
+   `gh api -X POST repos/{owner}/kobedai-math/pages -f "source[branch]=main" -f "source[path]=/"`
+5. 数分後に `https://{owner}.github.io/kobedai-math/` で表示されるか確認し、URL をユーザーに伝える。
 
 ## 編集するときのルール
 

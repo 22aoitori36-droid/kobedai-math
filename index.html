@@ -103,11 +103,12 @@ footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-siz
 
 <div class="sheet">
 <header>
-  <p class="kicker"><span>塾生配布用プリント</span><span>2026年12月版</span></p>
+  <p class="kicker"><span>塾生配布用プリント　高2生（2028年入試）向け</span><span>2026年12月版</span></p>
   <h1>神戸大学 文系数学 合格ノート</h1>
   <p class="sub">試験時間80分・大問3題・すべて記述式（各大問は(1)(2)(3)の誘導つき）</p>
   <hr class="dbl">
   <p>神大の文系数学は、大学自身が「難問を排した標準的な問題」と言っている試験です。見られているのは計算力と<strong>正しい論証</strong>。このプリントには、出題傾向・解法の型・神大形式のオリジナル問題・本番までの計画をまとめています。</p>
+  <p>高2のみんなが受けるのは<strong>令和10年度入試（2028年1〜2月）</strong>。本番まで約1年あまりあります。まだ習っていない分野は、学校で習ったあとに解けばOKです。</p>
 </header>
 
 <section id="trend">
@@ -135,9 +136,21 @@ footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-siz
   <ul>
     <li>範囲は数学Ⅰ・A・Ⅱ・B・C（数列・ベクトル中心）。最新の範囲は募集要項で確認。</li>
     <li>(1)の結果を(2)(3)で使う構成が多い。(1)は確実に取る。</li>
-    <li>数学の配点比率は学部・方式で大きく違います。<strong>経済学部</strong>は令和9年度入試まで前期に「数学選抜」「英数選抜」「総合選抜」の区分があり、数学の比重が高め（令和10年度から区分変更予定）。</li>
+    <li>数学の配点比率は学部・方式で大きく違います。志望学部の配点を早めに確認しておくこと。</li>
   </ul>
-  <p class="note">配点は必ず志望学部の最新の学生募集要項で確認してください。</p>
+
+  <div class="box red"><span class="lbl">高2生の入試（令和10年度）から変わること：経済学部</span>
+    <p>前期日程の募集区分が変わり、「数学選抜」はなくなります（2026年6月に大学が公表）。</p>
+    <table class="stack">
+      <thead><tr><th>区分（前期）</th><th>募集人員</th><th>個別学力検査（二次）</th></tr></thead>
+      <tbody>
+        <tr><td data-l="区分">英数受験</td><td data-l="人員">30人</td><td data-l="二次">数学 270点（<strong>理系の数学</strong>）＋英語 180点</td></tr>
+        <tr><td data-l="区分">総合受験</td><td data-l="人員">170人</td><td data-l="二次">国語 150点＋数学 150点（文系の数学）＋英語 150点</td></tr>
+      </tbody>
+    </table>
+    <p>経済学部で数学を武器にしたい人は、英数受験だと<strong>理系の数学（数Ⅲを含む可能性あり）</strong>を解くことになります。出題範囲は募集要項で必ず確認し、志望が決まったら早めに先生に相談してください。</p>
+  </div>
+  <p class="note">出典：<a href="https://www.office.kobe-u.ac.jp/stdnt-examinavi/wp-content/uploads/2026/06/r10change_20260625.pdf">神戸大学「令和10年度入学者選抜における入試方法等の変更について」</a>。配点は必ず最新の学生募集要項で確認してください。</p>
 </section>
 
 <section id="points">
@@ -181,7 +194,7 @@ footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-siz
 
 <section id="practice">
   <h2><span class="no">3</span>オリジナル演習問題（神大形式）</h2>
-  <p>出題傾向をもとに作った当塾オリジナル問題です（神戸大学の入試問題ではありません）。時間を測って解き、答案を書いてから ヒント → 解答 の順に開いてください。第1〜3問を続けて解くと80分の本番セットになります。</p>
+  <p>出題傾向をもとに作った当塾オリジナル問題です（神戸大学の入試問題ではありません）。時間を測って解き、答案を書いてから ヒント → 解答 の順に開いてください。第1〜3問を続けて解くと80分の本番セットになります。第6問（ベクトル）は数Cの内容なので、習ってから挑戦してください。</p>
   <div class="tools">
     <label>分野　<select id="flt"></select></label>
     <div class="timer" id="timer">タイマー <output id="tm">80:00</output><button id="tStart">開始</button><button id="tReset">リセット</button></div>
@@ -308,21 +321,22 @@ footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-siz
 
 <section id="plan">
   <h2><span class="no">4</span>本番までの学習計画</h2>
-  <p class="count">共通テスト（2027年1月16日）まで <b id="c1">—</b></p>
-  <p class="count">国公立前期（2027年2月25日〜）まで <b id="c2">—</b></p>
-  <p class="note">前期日程の試験日は国公立大学の例年の日程です。受験票・募集要項で必ず確認してください。</p>
+  <p class="count">共通テスト（2028年1月中旬）まで <b id="c1">—</b></p>
+  <p class="count">国公立前期（2028年2月25日〜）まで <b id="c2">—</b></p>
+  <p class="note">日数は例年の日程（共通テスト2028年1月15日、前期日程2月25日）で計算した目安です。正式な日程は大学入試センター・募集要項で確認してください。</p>
 
   <table id="phases" class="stack" style="margin-top:14px">
     <thead><tr><th>時期</th><th>やること</th></tr></thead>
     <tbody>
-      <tr data-s="04-01" data-e="08-31"><td class="w" data-l="時期">〜高3夏<span class="here">← いまここ</span></td><td data-l="内容"><b>基礎固め：典型問題を「型」で覚える。</b>教科書・網羅系問題集の例題を分野別に一周。整数・微分・確率を優先。毎週1題は答案を最後まで書いて提出。</td></tr>
-      <tr data-s="09-01" data-e="11-30"><td class="w" data-l="時期">9〜11月<span class="here">← いまここ</span></td><td data-l="内容"><b>標準問題演習：大問1題25分で書き切る。</b>このプリントの演習問題と標準レベルの入試問題集。時間を測り、答案は添削で「論証の穴」を指摘してもらう。過去問を1〜2年分解いて形式に慣れる。</td></tr>
-      <tr data-s="12-01" data-e="01-17"><td class="w" data-l="時期">12月〜共テ<span class="here">← いまここ</span></td><td data-l="内容"><b>共テ対策7：記述3。</b>共通テスト対策が中心でも、週2題は神大形式の記述問題を解いて記述の感覚を切らさない。整数・確率の答案を中心に。</td></tr>
-      <tr data-s="01-18" data-e="02-24"><td class="w" data-l="時期">共テ後〜前期<span class="here">← いまここ</span></td><td data-l="内容"><b>過去問8年分＋80分通し演習。</b>2019〜2026年度の過去問を1日1年分。80分で通して解き、解き直しは翌日に。第1問から解く必要はなく、見通しの立つ大問から手をつける練習も。</td></tr>
+      <tr data-s="2026-04-01" data-e="2027-03-31"><td class="w" data-l="時期">高2の冬〜春休み<span class="here">← いまここ</span></td><td data-l="内容"><b>数Ⅰ・A・Ⅱの総復習と「型」の習得。</b>整数・確率・微分の基本例題を、答案を書く形で一周。1月の共通テスト同日体験などで、いまの実力を知っておく。志望学部の配点もこの時期に確認。</td></tr>
+      <tr data-s="2027-04-01" data-e="2027-08-31"><td class="w" data-l="時期">高3 4〜8月<span class="here">← いまここ</span></td><td data-l="内容"><b>全範囲を終わらせる。</b>数B（数列）・数C（ベクトル）を仕上げ、網羅系問題集の例題を分野別に一周。毎週1題は答案を最後まで書いて提出。</td></tr>
+      <tr data-s="2027-09-01" data-e="2027-11-30"><td class="w" data-l="時期">高3 9〜11月<span class="here">← いまここ</span></td><td data-l="内容"><b>標準問題演習：大問1題25分で書き切る。</b>このプリントの演習問題と標準レベルの入試問題集。答案は添削で「論証の穴」を指摘してもらう。過去問を1〜2年分解いて形式に慣れる。</td></tr>
+      <tr data-s="2027-12-01" data-e="2028-01-16"><td class="w" data-l="時期">高3 12月〜共テ<span class="here">← いまここ</span></td><td data-l="内容"><b>共テ対策7：記述3。</b>共通テスト対策が中心でも、週2題は神大形式の記述問題を解いて記述の感覚を切らさない。</td></tr>
+      <tr data-s="2028-01-17" data-e="2028-02-24"><td class="w" data-l="時期">共テ後〜前期<span class="here">← いまここ</span></td><td data-l="内容"><b>過去問8年分以上＋80分通し演習。</b>過去問を1日1年分。80分で通して解き、解き直しは翌日に。第1問から解く必要はなく、見通しの立つ大問から手をつける練習も。</td></tr>
     </tbody>
   </table>
 
-  <h3>直前期（共テ後）の1週間の例</h3>
+  <h3>高3直前期（共テ後）の1週間の例</h3>
   <table>
     <thead><tr><th>曜日</th><th>やること</th><th>時間</th></tr></thead>
     <tbody>
@@ -386,11 +400,11 @@ document.getElementById('tReset').addEventListener('click',()=>{clearInterval(ti
 
 const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const days=d=>Math.ceil((d-today)/864e5);
-const d1=days(new Date(2027,0,16)),d2=days(new Date(2027,1,25));
+const d1=days(new Date(2028,0,15)),d2=days(new Date(2028,1,25));
 document.getElementById('c1').textContent=d1>0?`あと${d1}日`:'実施済み';
 document.getElementById('c2').textContent=d2>0?`あと${d2}日`:'実施済み';
-const md=(today.getMonth()+1)*100+today.getDate();
-document.querySelectorAll('#phases tr[data-s]').forEach(r=>{const s=+r.dataset.s.replace('-',''),e=+r.dataset.e.replace('-','');if(s<=e?(md>=s&&md<=e):(md>=s||md<=e))r.classList.add('now')});
+const ymd=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd)};
+document.querySelectorAll('#phases tr[data-s]').forEach(r=>{if(today>=ymd(r.dataset.s)&&today<=ymd(r.dataset.e))r.classList.add('now')});
 
 if(window.renderMathInElement){renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})}
 }

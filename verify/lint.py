@@ -20,11 +20,11 @@ for a in arts:
     if '$' in a: errs.append(f'{pid}: $ が含まれている')
     if a.count('<div') != a.count('</div>'): errs.append(f'{pid}: div の開閉が合わない')
     st = None
-    for m in re.finditer(r'\[()\[\]]', a):
+    for m in re.finditer(r'\\[()\[\]]', a):
         t = m.group()
-        if t in ('\(', '\['):
+        if t in (r'\(', r'\['):
             if st: errs.append(f'{pid}: 数式の区切りが入れ子'); break
-            st = (m.end(), ')' if t == '\(' else ']')
+            st = (m.end(), ')' if t == r'\(' else ']')
         else:
             if not st or t[1] != st[1]: errs.append(f'{pid}: 数式の区切りが合わない'); break
             seg = a[st[0]:m.start()]
@@ -32,6 +32,10 @@ for a in arts:
             if re.search(r'&(?!lt;|gt;|amp;)', seg): errs.append(f'{pid}: 数式中に生の & : {seg[:40]}')
             st = None
     if st: errs.append(f'{pid}: 閉じていない数式')
+    # 数式の外に「\ (」があると KaTeX が数式と認識せず、生の TeX が表示される
+    outside = re.sub(r'\\\[.*?\\\]|\\\(.*?\\\)', '', a, flags=re.S)
+    if re.search(r'\\ \(', outside): errs.append(f'{pid}: 数式の外に「\\ (」がある（\\( の書き間違い）')
+    if re.search(r'[\t\x08\x0c]', a): errs.append(f'{pid}: タブなどの制御文字（\\t \\b \\f のエスケープ化け）')
 errs += [f'{k}: data-id が重複' for k, v in ids.items() if v > 1]
 print(f'{len(arts)}題  ', Counter(re.search(r'data-lv="([^"]+)"', a).group(1) for a in arts))
 for e in errs: print('NG', e)

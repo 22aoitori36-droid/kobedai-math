@@ -19,3 +19,12 @@
 python verify/calc.py
 python verify/lint.py
 ```
+
+## review/（独立再検証、2026-12-12）
+
+全307題を、作成時とは別に問題文だけから解き直して【答】と照合したスクリプト。
+checkA 微分・方程式／checkB 積分・2次関数・式と証明／checkC 整数・論証／checkD 確率・場合の数／checkE 数列・指数対数／checkF 図形と方程式（numpy が必要）／checkG 三角比・ベクトル。
+
+```
+python verify/review/checkA.py
+```

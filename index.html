@@ -61,7 +61,8 @@ td.y{white-space:nowrap;font-weight:700}
 .pt h3 small{font-weight:400;font-size:13px;color:var(--mute);margin-left:8px}
 @media(max-width:560px){.pt dl{grid-template-columns:minmax(0,1fr)}.pt dd{margin-bottom:6px}}
 
-button,select{font:inherit;font-size:15px;min-height:40px;border:1px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);padding:0 12px;cursor:pointer}
+button,select{font:inherit;font-size:15px;min-height:40px;touch-action:manipulation;border:1px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);padding:0 12px;cursor:pointer}
+select{font-size:16px}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
 .tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
 .timer{display:flex;gap:6px;align-items:center}
@@ -88,7 +89,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .katex{position:relative}.sheet{overflow-x:clip}
 
 .count{font-size:17px;margin:6px 0}
-.count b{color:var(--red);font-size:22px;font-variant-numeric:tabular-nums}
+.count b{color:var(--red);font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
 #phases tr.now td{background:#fff8c9}
 #phases .here{display:none;color:var(--red);font-weight:700;font-size:13px}
 #phases tr.now .here{display:block}
@@ -203,6 +204,7 @@ footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-siz
   </div>
   <div class="tools">
     <button id="set3">80分セットを作る（ランダムに3題）</button>
+    <button id="unset" hidden>一覧に戻る</button>
     <div class="timer" id="timer">タイマー <output id="tm">80:00</output><button id="tStart">開始</button><button id="tReset">リセット</button></div>
   </div>
   <p class="note prog" id="prog"></p>
@@ -8770,12 +8772,14 @@ function view(){
   more.parentElement.hidden=hits.length<=shown;
   more.textContent=`次の10問を表示（残り${hits.length-shown}問）`;
 }
-[flt,lv,stf].forEach(x=>x.addEventListener('change',()=>{pick=null;shown=10;view()}));
+const unset=document.getElementById('unset');
+[flt,lv,stf].forEach(x=>x.addEventListener('change',()=>{pick=null;unset.hidden=true;shown=10;view()}));
+unset.addEventListener('click',()=>{pick=null;unset.hidden=true;shown=10;view();document.getElementById('practice').scrollIntoView()});
 more.addEventListener('click',()=>{shown+=10;view()});
 document.getElementById('set3').addEventListener('click',()=>{
   const pool=probs.filter(p=>p.dataset.lv!=='基本'),out=[],used=new Set();
   for(const p of pool.slice().sort(()=>Math.random()-.5)){const f=fl(p)[0];if(!used.has(f)){used.add(f);out.push(p)}if(out.length===3)break}
-  pick=out;shown=3;flt.value=lv.value=stf.value='';view();
+  pick=out;shown=3;flt.value=lv.value=stf.value='';unset.hidden=false;view();
   document.getElementById('probs').scrollIntoView();
 });
 view();
